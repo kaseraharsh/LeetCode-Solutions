@@ -4,23 +4,23 @@ class Solution {
         int n=arr.length;
         int i=0;
         while(i<n){
-            if(arr[i]==i+1) i++;
+             int idx=arr[i]-1;
+            if(arr[i]==i+1 || arr[idx]==arr[i]) i++;
             else{
-                int idx=arr[i]-1;
-                if(arr[i]==arr[idx]){
-                     if (!ans.contains(arr[i])) {
-                        ans.add(arr[i]);
-                    }
-                    i++;
-                }else{
                      int temp= arr[i];
                      arr[i]=arr[idx];
                      arr[idx]=temp;
-                }
+                
             }
+           
             
         }
+         for(i=0;i<n;i++){
+                if(arr[i]!=i+1) ans.add(arr[i]);
+            }
         return ans;
         
     }
+
 }
+
