@@ -16,7 +16,7 @@ class Solution {
             temp=temp.next;
             len++;
         }
-          if(n == len) return head.next;
+        if(n == len) return head.next;
         temp= head;
         for(int i=1; i<len-n;i++){
             temp=temp.next;
