@@ -10,24 +10,25 @@
  */
 class Solution {
     public ListNode swapNodes(ListNode head, int k) {
-        ListNode slow= head;
-        for(int i=0;i<k-1;i++) slow=slow.next;
-        ListNode temp= head;
-        int len=0;
-        while(temp!=null){
-            len++;
-            temp=temp.next;
-        }
-        ListNode fast= head;
-        for(int i=0;i<len-k;i++){
-            fast=fast.next;
-
-        }
-        int a= slow.val;
-        slow.val = fast.val;
-        fast.val = a;
-        return head;
-       
         
+
+
+        ListNode fast = head;
+        for(int i = 1; i < k; i++) {
+            fast = fast.next;
+        }
+        ListNode first = fast;
+        ListNode slow = head;
+        while(fast.next != null) {
+            fast = fast.next;
+            slow = slow.next;
+        }
+        int temp = first.val;
+        first.val = slow.val;
+        slow.val = temp;
+
+        return head;
     }
 }
+
+    
